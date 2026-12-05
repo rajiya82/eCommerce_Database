@@ -7,7 +7,7 @@ CREATE OR REPLACE PROCEDURE upsert_dim_members(
     p_mobile_no varchar(20),
     p_above_18 boolean,
     p_effective_from TIMESTAMPTZ  DEFAULT NOW(),
-    p_is_current boolean
+    p_is_current boolean DEFAULT TRUE
     )
 
 LANGUAGE plpgsql
