@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS dim_members(
     above_18 boolean NOT NULL DEFAULT TRUE,
     effective_from TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     effective_to TIMESTAMPTZ  NOT NULL DEFAULT '9999-12-31 23:59:59+00',
-    is_current boolean NOT NULL
+    is_current boolean NOT NULL DEFAULT TRUE
 );
 
 CREATE UNIQUE INDEX idx_dim_member_active_id ON dim_members(member_id) WHERE IS_CURRENT = TRUE;
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS dim_items(
     weight numeric(12,4) NOT NULL CHECK (weight > 0),
     effective_from TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     effective_to TIMESTAMPTZ  NOT NULL DEFAULT '9999-12-31 23:59:59+00',
-    is_current boolean NOT NULL
+    is_current boolean NOT NULL DEFAULT TRUE
 );
 
 CREATE UNIQUE INDEX idx_dim_items_active_id ON dim_items(item_nk) WHERE IS_CURRENT = TRUE;
