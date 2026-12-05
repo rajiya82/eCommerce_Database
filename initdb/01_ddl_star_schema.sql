@@ -2,20 +2,20 @@
 
 CREATE TABLE IF NOT EXISTS dim_members(
     member_sk SERIAL PRIMARY KEY,
-    member_id varchar(100) NOT NULL UNIQUE,
+    member_id varchar(100) NOT NULL,
     first_name varchar(100) NOT NULL,
     last_name varchar(100) NOT NULL,
     email varchar(200) NOT NULL,
     birthday DATE NOT NULL,
     mobile_no varchar(20) NOT NULL,
     above_18 boolean NOT NULL DEFAULT TRUE,
-    effective_from DATE NOT NULL DEFAULT NOW(),
-    effective_to DATE NOT NULL DEFAULT '9999-12-31 23:59:59+00',
+    effective_from TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    effective_to TIMESTAMPTZ  NOT NULL DEFAULT '9999-12-31 23:59:59+00',
     is_current boolean NOT NULL
 );
 
 CREATE UNIQUE INDEX idx_dim_member_active_id ON dim_members(member_id) WHERE IS_CURRENT = TRUE;
-CREATE INDEX idx_dim_member_id ON dim_member(member_id);
+CREATE INDEX idx_dim_member_id ON dim_members(member_id);
 
 
 CREATE TABLE IF NOT EXISTS dim_items(
@@ -25,8 +25,8 @@ CREATE TABLE IF NOT EXISTS dim_items(
     manufacturer_name varchar(200) NOT NULL,
     cost numeric(12,2) NOT NULL CHECK (cost >= 0),
     weight numeric(12,4) NOT NULL CHECK (weight > 0),
-    effective_from DATE NOT NULL DEFAULT NOW(),
-    effective_to DATE NOT NULL DEFAULT '9999-12-31 23:59:59+00',
+    effective_from TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    effective_to TIMESTAMPTZ  NOT NULL DEFAULT '9999-12-31 23:59:59+00',
     is_current boolean NOT NULL
 );
 
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS dim_date(
 );
 
 CREATE TABLE IF NOT EXISTS fact_sales_items(
-    sales_key_sk int BIGSERIAL PRIMARY KEY,
+    sales_key_sk BIGSERIAL PRIMARY KEY,
     transaction_id varchar(50) NOT NULL,
     member_sk int NOT NULL REFERENCES dim_members(member_sk) ON DELETE RESTRICT,
     item_sk int NOT NULL REFERENCES dim_items(item_sk) ON DELETE RESTRICT,
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS fact_sales_items(
     quantity int NOT NULL CHECK (quantity > 0),
     line_item_price numeric(12,2) NOT NULL CHECK(line_item_price >= 0),
     line_item_weight numeric(12,4) NOT NULL CHECK(line_item_weight > 0),
-    transaction_total_price numeric(12,2) NOT NULL CHECK(transaction_item_price >= 0),
+    transaction_total_price numeric(12,2) NOT NULL CHECK(transaction_total_price >= 0),
     transaction_item_weight numeric(12,4) NOT NULL CHECK(transaction_item_weight > 0)
 );
 
